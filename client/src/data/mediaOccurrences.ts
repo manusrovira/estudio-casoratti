@@ -16,9 +16,10 @@
 
 import heroImage from "@/assets/casoratti-hero.jpg";
 import officeImage from "@/assets/equipo-reunion.jpg";
-import teamImage from "@/assets/equipo-sala.jpg";
 import detailImage from "@/assets/equipo-pasillo.jpg";
 import justiceImage from "@/assets/justice-scale.jpg";
+import teamRoomImage from "@/assets/team-room.jpg";
+import resourcesImage from "@/assets/recursos-estudio.jpg";
 import { areaImageAlt, practiceAreas } from "@/data/siteContent";
 
 /** Una aparición de imagen en un lugar concreto del sitio. */
@@ -76,11 +77,11 @@ const staticOccurrences: Record<string, MediaOccurrence> = {
   },
   "studio-gallery-main": {
     id: "studio-gallery-main",
-    image: teamImage,
+    image: teamRoomImage,
     page: "El estudio",
     section: "Galería principal",
     component: "Studio",
-    alt: "Parte del equipo del estudio",
+    alt: "Integrantes del estudio trabajando en la oficina",
   },
   "studio-gallery-aside": {
     id: "studio-gallery-aside",
@@ -108,11 +109,11 @@ const staticOccurrences: Record<string, MediaOccurrence> = {
   },
   "resources-intro": {
     id: "resources-intro",
-    image: officeImage,
+    image: resourcesImage,
     page: "Centro de recursos",
     section: "Encabezado",
     component: "Resources",
-    alt: "Dos profesionales del estudio ordenando documentación para una consulta",
+    alt: "Dra. Vivian Ethel Casoratti en el estudio",
   },
   "faq-intro": {
     id: "faq-intro",
@@ -129,6 +130,38 @@ const staticOccurrences: Record<string, MediaOccurrence> = {
     section: "Encabezado",
     component: "Contact",
     alt: "Integrantes del estudio durante una jornada de trabajo",
+  },
+  "team-vivian-casoratti": {
+    id: "team-vivian-casoratti",
+    image: "/team/vivian-casoratti.jpg",
+    page: "El estudio",
+    section: "Nuestro equipo",
+    component: "TeamCard",
+    alt: "Vivian Ethel Casoratti — Especialista en derecho Civil y Penal",
+  },
+  "team-venancio-penayo": {
+    id: "team-venancio-penayo",
+    image: "/team/venancio-penayo.jpg",
+    page: "El estudio",
+    section: "Nuestro equipo",
+    component: "TeamCard",
+    alt: "Venancio Jose Penayo — Especialista en Familia y daños y perjuicio",
+  },
+  "team-victoriano-mino": {
+    id: "team-victoriano-mino",
+    image: "/team/victoriano-mino.jpg",
+    page: "El estudio",
+    section: "Nuestro equipo",
+    component: "TeamCard",
+    alt: "Victoriano S. Miño — Abogado. Especialista en Derecho Administrativo",
+  },
+  "team-abril-fernandez": {
+    id: "team-abril-fernandez",
+    image: "/team/abril-fernandez.jpg",
+    page: "El estudio",
+    section: "Nuestro equipo",
+    component: "TeamCard",
+    alt: "Abril Fernandez — Procuradora",
   },
 };
 

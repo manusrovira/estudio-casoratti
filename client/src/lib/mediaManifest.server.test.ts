@@ -437,13 +437,13 @@ describe("apariciones", () => {
     return new Map(records().map((record) => [record.occurrenceId, record]));
   }
 
-  it("detecta las 24 apariciones reales del sitio", () => {
-    // Diez apariciones fijas y las catorce del detalle de área, una por
-    // slug real: la auditoría del código real corrigió el total a 24.
+  it("detecta las 28 apariciones reales del sitio", () => {
+    // Catorce apariciones fijas (diez secciones + cuatro retratos del equipo) y
+    // las catorce del detalle de área, una por slug real.
     const found = records();
-    expect(found).toHaveLength(24);
+    expect(found).toHaveLength(28);
     expect(found.filter((record) => record.occurrenceId.startsWith("area-detail-"))).toHaveLength(14);
-    expect(found.filter((record) => !record.occurrenceId.startsWith("area-detail-"))).toHaveLength(10);
+    expect(found.filter((record) => !record.occurrenceId.startsWith("area-detail-"))).toHaveLength(14);
   });
 
   it("usa un identificador propio y único para cada aparición", () => {
@@ -461,11 +461,15 @@ describe("apariciones", () => {
     expect(found.get("home-hero")?.imageLogicalPath).toBe("assets/casoratti-hero.jpg");
     expect(found.get("home-split")?.imageLogicalPath).toBe("assets/equipo-reunion.jpg");
     expect(found.get("studio-intro")?.imageLogicalPath).toBe("assets/equipo-reunion.jpg");
-    expect(found.get("studio-gallery-main")?.imageLogicalPath).toBe("assets/equipo-sala.jpg");
+    expect(found.get("studio-gallery-main")?.imageLogicalPath).toBe("assets/team-room.jpg");
+    expect(found.get("team-vivian-casoratti")?.imageLogicalPath).toBe("team/vivian-casoratti.jpg");
+    expect(found.get("team-venancio-penayo")?.imageLogicalPath).toBe("team/venancio-penayo.jpg");
+    expect(found.get("team-victoriano-mino")?.imageLogicalPath).toBe("team/victoriano-mino.jpg");
+    expect(found.get("team-abril-fernandez")?.imageLogicalPath).toBe("team/abril-fernandez.jpg");
     expect(found.get("studio-gallery-aside")?.imageLogicalPath).toBe("assets/equipo-pasillo.jpg");
     expect(found.get("areas-intro")?.imageLogicalPath).toBe("assets/equipo-pasillo.jpg");
     expect(found.get("values-intro")?.imageLogicalPath).toBe("assets/justice-scale.jpg");
-    expect(found.get("resources-intro")?.imageLogicalPath).toBe("assets/equipo-reunion.jpg");
+    expect(found.get("resources-intro")?.imageLogicalPath).toBe("assets/recursos-estudio.jpg");
     expect(found.get("faq-intro")?.imageLogicalPath).toBe("assets/equipo-reunion.jpg");
     expect(found.get("contact-intro")?.imageLogicalPath).toBe("assets/equipo-pasillo.jpg");
   });
@@ -478,25 +482,23 @@ describe("apariciones", () => {
 
     const found = new Map(areas.map((record) => [record.occurrenceId, record]));
     expect(found.get("area-detail-familia")?.section).toBe("Personas");
-    expect(found.get("area-detail-familia")?.imageLogicalPath).toBe("assets/equipo-reunion.jpg");
+    expect(found.get("area-detail-familia")?.imageLogicalPath).toBe("assets/area-familia.jpg");
     expect(found.get("area-detail-danos-y-seguros")?.imageLogicalPath).toBe(
-      "assets/equipo-audiencia-horizontal.jpg",
+      "assets/area-danos-y-seguros.jpg",
     );
-    expect(found.get("area-detail-penal")?.imageLogicalPath).toBe(
-      "assets/equipo-audiencia-horizontal.jpg",
-    );
+    expect(found.get("area-detail-penal")?.imageLogicalPath).toBe("assets/area-penal.jpg");
     expect(found.get("area-detail-penal-economico")?.imageLogicalPath).toBe(
-      "assets/equipo-audiencia-horizontal.jpg",
+      "assets/area-penal-economico.jpg",
     );
-    expect(found.get("area-detail-sucesiones")?.imageLogicalPath).toBe("assets/equipo-sala.jpg");
+    expect(found.get("area-detail-sucesiones")?.imageLogicalPath).toBe("assets/area-sucesiones.jpg");
     expect(found.get("area-detail-societario-y-empresarial")?.imageLogicalPath).toBe(
-      "assets/equipo-sala.jpg",
+      "assets/area-societario-y-empresarial.jpg",
     );
     expect(found.get("area-detail-civil-y-comercial")?.imageLogicalPath).toBe(
-      "assets/equipo-pasillo.jpg",
+      "assets/area-civil-y-comercial.jpg",
     );
     expect(found.get("area-detail-gestoria-automotor")?.imageLogicalPath).toBe(
-      "assets/equipo-pasillo.jpg",
+      "assets/area-gestoria-automotor.jpg",
     );
 
     for (const area of areas) {
@@ -597,9 +599,9 @@ describe("apariciones", () => {
     });
 
     expect(manifest.generatedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-    // Los archivos físicos se mantienen: ocho imágenes reales del repositorio.
-    expect(manifest.entries).toHaveLength(8);
-    expect(manifest.occurrences).toHaveLength(24);
+    // 23 imágenes en client/src/assets/ + cuatro retratos del equipo en client/public/team/.
+    expect(manifest.entries).toHaveLength(27);
+    expect(manifest.occurrences).toHaveLength(28);
 
     const hero = manifest.entries.find(
       (entry) => entry.logicalPath === "assets/casoratti-hero.jpg",

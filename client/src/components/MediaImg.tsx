@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { logicalPathForAsset } from "@/lib/mediaAssets";
 import { useMediaHidden, useMediaSrc } from "@/lib/mediaResolver";
 
@@ -22,21 +23,26 @@ export function MediaImg({
   src,
   alt,
   className,
+  style,
   width,
   height,
   loading,
   decoding,
   occurrence,
+  preferLocal = false,
 }: {
   src: string;
   alt: string;
   className?: string;
+  style?: CSSProperties;
   width?: number | string;
   height?: number | string;
   loading?: "eager" | "lazy";
   decoding?: "async" | "auto" | "sync";
   /** Identificador de la aparición: el lugar del sitio donde se usa. */
   occurrence?: string;
+  /** Usa el asset local sin aplicar overrides previos guardados en Supabase. */
+  preferLocal?: boolean;
 }) {
   const occurrenceId = occurrence ?? null;
   const resolved = useMediaSrc(occurrenceId, logicalPathForAsset(src), src);
@@ -47,9 +53,10 @@ export function MediaImg({
 
   return (
     <img
-      src={resolved}
+      src={preferLocal ? src : resolved}
       alt={alt}
       className={className}
+      style={style}
       width={width}
       height={height}
       loading={loading}

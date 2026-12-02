@@ -15,6 +15,37 @@ Platform configuration is readable and editable through `webdev.config`. Default
 
 ---
 
+## Sitio institucional y sección «El Estudio» (`/el-estudio`)
+
+El sitio público está construido en React + TypeScript + Vite (`client/src/`) y conserva la identidad visual institucional (paleta `--ink`, `--copper`, `--gold`, `--ivory`, `--paper`, `--muted`, `--line`, tipografía `DM Sans` y `Georgia` en acentos).
+
+### Equipo profesional en `/el-estudio`
+
+La página **El Estudio** (`Studio` y `TeamCard` en `client/src/pages/SitePages.tsx`) presenta al equipo profesional en tarjetas verticales apiladas (`1fr`, una debajo de otra) con fotografía, nombre, cargo y desglose de especialidades:
+
+| Orden | Profesional | Cargo | Especialidades / Áreas |
+|---|---|---|---|
+| `01` | **Vivian Ethel Casoratti** | Especialista en derecho Civil y Penal | Derecho Previsional, Gestoría Automotor, Derecho Penal Económico, Derecho Penal, Derecho de Familia, Derecho Civil, Derecho Laboral |
+| `02` | **Venancio Jose Penayo** | Especialista en Familia y daños y perjuicio | Derecho de Familia, Derecho Civil, Derecho Laboral, Derecho Penal |
+| `03` | **Victoriano S. Miño** | Abogado. Especialista en Derecho Administrativo | Derecho Administrativo, Derecho Penal, Derecho Laboral, Derecho Sucesorio, Derecho de los Negocios |
+| `04` | **Abril Fernandez** | Procuradora | Derecho Civil, ART, Derecho Penal |
+
+- **Fuente de datos**: `teamMembers` (`TeamMember` / `TeamSpecialty`) en `client/src/data/siteContent.ts`.
+- **Fotografías del equipo**: ubicadas en `client/public/team/` (`vivian-casoratti.jpg`, `venancio-penayo.jpg`, `victoriano-mino.jpg`, `abril-fernandez.jpg`), renderizadas con `<MediaImg occurrence={`team-${member.slug}`} ... />` y encuadre individual (`imagePosition`).
+- **Galería del estudio**: `studio-gallery-main` utiliza `client/src/assets/team-room.jpg` (registrado en `client/src/lib/mediaAssets.ts` y `client/src/data/mediaOccurrences.ts`) con encuadre ajustado y degradado inferior para lectura del texto.
+- **Estilos e interacción (`client/src/index.css`)**:
+  - Diseño adaptable para escritorio, tablet (`<= 900px`) y móvil (`<= 640px`).
+  - Animación de hover **única** sobre el cargo (`.team-role` → `.team-role--gold` con `@keyframes teamRoleCopperToGold`): al acercar el cursor exclusivamente al texto del cargo (no al nombre ni a la tarjeta), cambia de color cobre (`--copper`) a dorado (`--gold`) una sola vez por carga de página.
+
+### Centro de recursos (`/recursos`) y Áreas de práctica (`/areas/:slug`)
+
+- **Centro de recursos (`/recursos`)**: incorpora la imagen dedicada `client/src/assets/recursos-estudio.jpg` (`resources-intro`) con encuadre `center 24%` y `preferLocal` en `MediaImg` para priorizar el asset local frente a overrides previos en Supabase.
+- **14 imágenes dedicadas por área (`/areas/:slug`)**: cada una de las 14 áreas en `practiceAreas` (`client/src/data/siteContent.ts`) tiene su propia imagen `client/src/assets/area-<slug>.jpg` registrada en `client/src/lib/mediaAssets.ts` (sin repeticiones entre áreas), renderizada en `AreaDetail` con `imagePosition="center center"` y `preferLocal`.
+- **Gestoría automotor (`/areas/gestoria-automotor`)**: contenido ampliado con el detalle de la **DNRPA** y los **Registros Seccionales**, **Decreto-Ley 6582/58** (ratificado por Ley 14.467), **Título, Cédula y placas**, **Solicitudes Tipo** (ST 01, ST 02, ST 04, ST 08 / 08 Digital y **SITE**), **radicación** (domicilio o guarda habitual), **verificación física** y **Legajo B** (peritaje y revenido químico), diferencia entre **Informe** y **Certificado de Estado de Dominio** (reserva de prioridad por 15 días hábiles), **medidas cautelares** (embargo, secuestro, inhibición, asentimiento conyugal) y trámites especiales (inscripciones iniciales/especiales, prendas, denuncias, GNC, carrocería/uso, motos eléctricas y bajas).
+- **Sistema de medios (`MediaImg` y manifiesto)**: `MediaImg` (`client/src/components/MediaImg.tsx`) soporta `style` y `preferLocal`; `client/src/lib/mediaManifest.server.ts` escanea tanto apariciones `area-detail-*` como `team-*` y rutas públicas `/team/*.jpg`, generando **27 archivos físicos** y **28 apariciones** (`Imágenes (28)` en el panel).
+
+---
+
 ## Estado en producción
 
 | Pieza | Identificador |
@@ -72,7 +103,7 @@ administración. **El sitio público no cambió**: es aditivo.
   donde se usa una imagen es un registro independiente, con su propia página,
   sección y componente, y se edita, reemplaza o quita **sin afectar a las demás
   apariciones** del mismo archivo. Incluye el inventario real generado en el build
-  (8 archivos físicos y 24 apariciones con ruta física, URL pública, formato, peso,
+  (27 archivos físicos y 28 apariciones con ruta física, URL pública, formato, peso,
   dimensiones, fecha y referencias en el código), carga por arrastre o selección
   múltiple con vista previa, progreso y cancelación, detección de duplicados que
   no sobrescribe sin confirmación, editor visual con recorte (libre, 1:1, 16:9, 4:3,
@@ -81,19 +112,19 @@ administración. **El sitio público no cambió**: es aditivo.
   aparición (que no borra el archivo), borrado del archivo físico bloqueado
   mientras tenga apariciones vivas, papelera con restauración y borrado definitivo
   con doble confirmación, y metadatos (ALT, título, descripción, categoría,
-  etiquetas). La navegación del panel muestra el total: `Imágenes (24)`.
+  etiquetas). La navegación del panel muestra el total: `Imágenes (28)`.
 
 ### Apariciones y archivos físicos: dos conceptos distintos
 
 | | Archivos físicos | Apariciones |
 |---|---|---|
 | Qué es | el recurso gráfico como archivo | cada lugar del sitio donde se usa |
-| Cuántos | 8 (6 en uso, 2 sin referencias) | 24 |
+| Cuántos | 27 (23 en `client/src/assets/` + 4 retratos en `client/public/team/`) | 28 |
 | Identificador | ruta lógica (`assets/equipo-reunion.jpg`) | id de aparición (`studio-intro`, `area-detail-familia`, …) |
 | Dónde se administra | pestaña **Archivos** | pestaña **Apariciones** (la principal) |
 | Qué pasa al editarlo | cambia el recurso para todos sus usos | cambia **sólo** ese lugar del sitio |
 
-Las 10 apariciones estáticas y las 14 dinámicas de área salen del código real:
+Las 14 apariciones estáticas y las 14 dinámicas de área salen del código real:
 las detecta el escáner del build, que cruza el registro de apariciones con los
 sitios de render y expande las áreas contra los slugs reales de `practiceAreas`.
 
@@ -138,16 +169,16 @@ Function, primer administrador): **`docs/SUPABASE_SETUP.md`**.
 | `docs/TECHNICAL_REPORT.md` | informe técnico: tablas, policies, pruebas y resultados |
 | `supabase/migrations/` | esquema, funciones, triggers, RLS, Storage y seed |
 
-### Pruebas
+### Pruebas y verificación
 
 ```bash
+npx tsc --noEmit
 npx vitest run
 ```
 
-La suite de `supabase/tests/rls.test.ts` aplica las migraciones reales sobre un
-PostgreSQL 17 embebido (PGlite) y verifica las políticas RLS de verdad: aislamiento
-entre clientes, notas internas invisibles para el cliente, documentos privados,
-imposibilidad de auto-asignarse privilegios y auditoría de sólo lectura.
+La suite completa ejecuta **13 archivos de prueba (294 tests)**. En particular:
+- `client/src/lib/mediaManifest.server.test.ts` verifica el manifiesto generado con los 27 archivos físicos y las 28 apariciones reales del sitio.
+- `supabase/tests/rls.test.ts` aplica las migraciones reales sobre un PostgreSQL 17 embebido (PGlite) y verifica las políticas RLS de verdad: aislamiento entre clientes, notas internas invisibles para el cliente, documentos privados, imposibilidad de auto-asignarse privilegios y auditoría de sólo lectura.
 
 ### Nota sobre peer deps
 

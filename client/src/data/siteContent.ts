@@ -1,11 +1,18 @@
-// Reunión del equipo: familia, laboral, previsional, penal y mediación.
-import reunionImage from "@/assets/equipo-reunion.jpg";
-// Sala de juntas: sucesiones, propiedad, societario y daños y perjuicios.
-import salaImage from "@/assets/equipo-sala.jpg";
-// Integrantes del estudio: civil, gestiones administrativas, consumidor y gestoría.
-import pasilloImage from "@/assets/equipo-pasillo.jpg";
-// Audiencia: daños y perjuicios, penal y penal económico.
-import audienceImage from "@/assets/equipo-audiencia-horizontal.jpg";
+// Imágenes dedicadas por área de práctica.
+import areaFamiliaImage from "@/assets/area-familia.jpg";
+import areaSucesionesImage from "@/assets/area-sucesiones.jpg";
+import areaDanosImage from "@/assets/area-danos-y-seguros.jpg";
+import areaPrevisionalImage from "@/assets/area-previsional.jpg";
+import areaCivilImage from "@/assets/area-civil-y-comercial.jpg";
+import areaPropiedadImage from "@/assets/area-derecho-de-la-propiedad.jpg";
+import areaLaboralImage from "@/assets/area-laboral.jpg";
+import areaPenalImage from "@/assets/area-penal.jpg";
+import areaAdminImage from "@/assets/area-gestiones-administrativas.jpg";
+import areaConsumidorImage from "@/assets/area-consumidor.jpg";
+import areaSocietarioImage from "@/assets/area-societario-y-empresarial.jpg";
+import areaPenalEconomicoImage from "@/assets/area-penal-economico.jpg";
+import areaMediacionImage from "@/assets/area-mediacion-y-negociacion.jpg";
+import areaAutomotorImage from "@/assets/area-gestoria-automotor.jpg";
 
 export type PracticeArea = {
   slug: string;
@@ -33,7 +40,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Brindamos asesoramiento y patrocinio letrado en divorcios de mutuo acuerdo o contenciosos, liquidación de la sociedad conyugal, medidas cautelares para proteger el patrimonio, fijación, aumento, cesación o disminución de la cuota alimentaria, tenencias, regímenes de visitas, tenencias compartidas, adopciones, tutelas y curatelas, juicios de filiación y reconocimiento de hijos, y casos de violencia familiar. Cuando la situación es urgente, la prioridad es la seguridad de las personas involucradas.",
     matters: ["Divorcios y convenciones", "Cuota alimentaria", "Tenencias compartidas", "Adopciones, tutelas y curatelas", "Filiación y reconocimiento", "Violencia familiar"],
-    image: reunionImage,
+    image: areaFamiliaImage,
   },
   {
     slug: "sucesiones",
@@ -44,7 +51,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Intervenimos en sucesiones testamentarias e intestadas, desde el relevamiento de la documentación hasta la declaratoria de herederos, la partición y las inscripciones. También trabajamos en cesiones de derechos y en la homologación de acuerdos celebrados extrajudicialmente. Cuando la mediación no alcanza, litigamos en defensa de los intereses del cliente. Sumamos asistencia psicológica paralela a cargo de psicoterapeutas privados y derivación a grupos de autoayuda gratuitos.",
     matters: ["Sucesión ab intestato", "Sucesión testamentaria", "Declaratoria de herederos", "Partición y adjudicación", "Cesión de derechos", "Homologación de acuerdos"],
-    image: salaImage,
+    image: areaSucesionesImage,
   },
   {
     slug: "danos-y-seguros",
@@ -55,7 +62,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Trabajamos en accidentes de tránsito, mala praxis profesional, incumplimiento contractual, daños estéticos y responsabilidad civil en general. Estudiamos la relación entre el hecho, el daño, la cobertura asegurativa y las posibilidades de reparación. La primera entrevista permite ordenar la cronología, preservar evidencia y detectar los pasos urgentes.",
     matters: ["Accidentes de tránsito", "Mala praxis profesional", "Incumplimiento contractual", "Daños estéticos", "Reclamos a aseguradoras", "Responsabilidad civil"],
-    image: audienceImage,
+    image: areaDanosImage,
   },
   {
     slug: "previsional",
@@ -66,7 +73,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Gestionamos jubilaciones ordinarias, anticipadas, postergadas y sin aportes, prestaciones compensatorias y adicionales, pensiones por fallecimiento, retiros por invalidez y reconocimiento de servicios. Presentamos amparos y apelaciones contra denegatorias de jubilación, pensión o invalidez, reajustes de haberes ante la ANSES y las AFJP, y moratorias con planes de pago para monotributistas y autónomos. Incluye el cálculo del derecho a jubilación y del haber previsional.",
     matters: ["Jubilaciones y pensiones", "Reajuste de haberes", "Amparos y apelaciones", "Invalidez y retiro", "Reconocimiento de servicios", "Monotributo y moratoria"],
-    image: reunionImage,
+    image: areaPrevisionalImage,
   },
   {
     slug: "civil-y-comercial",
@@ -77,7 +84,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Asesoramos a personas, familias y empresas en la organización jurídica de sus relaciones patrimoniales: contratos y sus incumplimientos, locaciones de servicios y de obra, alquileres, desalojos, convenios de desocupación, ocupación ilegal y comodatos, cobro de pesos y responsabilidad civil. Incluye ejecuciones prendarias e hipotecarias, ejecución de documentos, cheques, pagarés y reconocimientos de deuda.",
     matters: ["Contratos y acuerdos", "Alquileres y desalojos", "Ejecuciones y reconocimientos de deuda", "Cobro de pesos", "Locaciones de servicios y obra", "Responsabilidad civil"],
-    image: pasilloImage,
+    image: areaCivilImage,
   },
   {
     slug: "derecho-de-la-propiedad",
@@ -88,7 +95,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Asesoramos en juicios de escrituración, ejecuciones hipotecarias, boletos de compraventa inmobiliaria, prescripción adquisitiva de dominio, responsabilidad civil y desocupaciones. En propiedad horizontal acompañamos a administraciones de consorcios con abonos y a consorcistas con la ejecución de expensas, filtraciones, ruidos molestos y el cumplimiento del reglamento de copropiedad.",
     matters: ["Escrituración y dominio", "Boletos de compraventa", "Usucapión y prescripción", "Ejecuciones hipotecarias", "Expensas y consorcios", "Responsabilidad civil inmobiliaria"],
-    image: salaImage,
+    image: areaPropiedadImage,
   },
   {
     slug: "laboral",
@@ -99,7 +106,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Acompañamos a trabajadores y empleadores en conflictos individuales, desvinculaciones, intimaciones y acuerdos. El análisis de cada caso parte de la relación real, la documentación disponible y las comunicaciones realizadas. En el plano preventivo, el estudio asesora a empresas y a profesionales en la organización de sus relaciones laborales.",
     matters: ["Despidos y liquidaciones", "Intimaciones laborales", "Accidentes de trabajo", "Registración", "Acuerdos", "Asesoramiento a empresas"],
-    image: reunionImage,
+    image: areaLaboralImage,
   },
   {
     slug: "penal",
@@ -110,7 +117,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Brindamos asistencia y defensa en investigaciones y procesos penales, con intervención temprana, revisión de antecedentes y comunicación directa sobre la situación procesal. Cada estrategia se define con base en los hechos y la evidencia disponible.",
     matters: ["Defensa penal", "Querellas", "Denuncias", "Medidas cautelares", "Audiencias", "Ejecución penal"],
-    image: audienceImage,
+    image: areaPenalImage,
   },
   {
     slug: "gestiones-administrativas",
@@ -121,7 +128,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Gestionamos trámites ante la AFIP-DGI-DGA, la ANSES y las AFJP, y consultas ante el VERAZ. Atendemos expedientes de derechos municipales y de juzgados de faltas, y los reclamos vinculados a la protección de datos personales y a la limpieza de datos personales. Analizamos actos administrativos, identificamos el organismo competente y definimos si corresponde gestión, reclamo, recurso, amparo u otra vía.",
     matters: ["Trámites ante AFIP y DGA", "Consultas ante el VERAZ", "Expedientes municipales", "Juzgados de faltas", "Protección de datos personales", "Limpieza de datos personales"],
-    image: pasilloImage,
+    image: areaAdminImage,
   },
   {
     slug: "consumidor",
@@ -132,7 +139,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Ayudamos a identificar incumplimientos, reunir comprobantes y elegir la vía más conveniente para reclamar. La estrategia puede incluir una gestión previa, mediación o la instancia judicial que corresponda.",
     matters: ["Productos defectuosos", "Servicios incumplidos", "Bancos y seguros", "Planes y suscripciones", "Telecomunicaciones", "Daño al consumidor"],
-    image: pasilloImage,
+    image: areaConsumidorImage,
   },
   {
     slug: "societario-y-empresarial",
@@ -143,7 +150,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Asesoramos emprendimientos y empresas en contratos, organización interna, relaciones entre socios y prevención de conflictos. Buscamos que el derecho sea una herramienta de gestión, no una barrera para crecer.",
     matters: ["Constitución y reformas", "Acuerdos entre socios", "Contratos comerciales", "Gobierno corporativo", "Prevención de conflictos", "Negociaciones"],
-    image: salaImage,
+    image: areaSocietarioImage,
   },
   {
     slug: "penal-economico",
@@ -153,7 +160,7 @@ export const practiceAreas: PracticeArea[] = [
     short: "Defensa técnica en delitos económicos, tributarios y aduaneros.",
     description: "Intervenimos en la prevención y defensa de investigaciones relacionadas con delitos económicos, tributarios y aduaneros, con análisis reservado de la documentación y la evidencia.",
     matters: ["Delitos económicos", "Delitos tributarios", "Delitos aduaneros", "Defensa preventiva", "Investigaciones", "Medidas cautelares"],
-    image: audienceImage,
+    image: areaPenalEconomicoImage,
   },
   {
     slug: "mediacion-y-negociacion",
@@ -164,17 +171,25 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Antes de judicializar, evaluamos si existe una alternativa de negociación o mediación que proteja mejor el tiempo, los recursos y los vínculos. Un acuerdo eficaz necesita objetivos claros y una redacción que anticipe escenarios.",
     matters: ["Negociación asistida", "Mediaciones", "Acuerdos patrimoniales", "Prevención de litigios", "Homologaciones", "Estrategias de salida"],
-    image: reunionImage,
+    image: areaMediacionImage,
   },
   {
     slug: "gestoria-automotor",
     number: "14",
     label: "Gestoría",
     title: "Gestoría automotor",
-    short: "Informes y gestiones registrales para resolver trámites automotores con claridad.",
-    description: "Acompañamos trámites vinculados al Registro de la Propiedad del Automotor y consultas ante la DNRPA, ordenando la documentación y los pasos necesarios para cada gestión.",
-    matters: ["Informes RPI", "DNRPA", "Transferencias", "Informes de dominio", "Denuncias de venta", "Regularización documental"],
-    image: pasilloImage,
+    short: "Inscripciones, transferencias, informes y trámites registrales ante la DNRPA con respaldo jurídico.",
+    description:
+      "Asesoramos y gestionamos trámites ante la DNRPA y los Registros Seccionales de todo el país bajo el Régimen Jurídico del Automotor (Decreto-Ley 6582/58, ratificado por Ley 14.467). Ordenamos la radicación, las Solicitudes Tipo (ST 01, ST 02, ST 04, ST 08 y 08 Digital / SITE), la verificación física y la situación dominial para resguardar tu operación.",
+    matters: [
+      "Inscripción inicial y especiales",
+      "Transferencias (ST 08 / 08 Digital)",
+      "Informes y certificados de dominio",
+      "Verificación física y Legajo B",
+      "Denuncias de venta, compra y robo",
+      "Prendas, GNC, cambios de uso y bajas",
+    ],
+    image: areaAutomotorImage,
   },
 ];
 
@@ -300,11 +315,49 @@ export const areaDetailInfo: Record<string, AreaDetailInfo> = {
     questions: [{ question: "¿Mediar significa renunciar a mis derechos?", answer: "No. Mediar es explorar una solución con información y límites definidos. La participación no obliga a aceptar un acuerdo que no resulte conveniente." }, { question: "¿Qué debe tener un buen acuerdo?", answer: "Debe identificar obligaciones, fechas, forma de cumplimiento, consecuencias del incumplimiento y mecanismos para resolver cambios o diferencias posteriores." }]
   },
   "gestoria-automotor": {
-    scope: "Los trámites automotores requieren coincidencia entre titularidad, documentación, informes y situación registral. Una revisión previa ayuda a evitar observaciones, demoras y operaciones con información incompleta.",
-    approach: "Acompañamos gestiones ante el Registro de la Propiedad del Automotor y consultas vinculadas a la DNRPA, con seguimiento de la documentación y los pasos de cada trámite.",
-    process: ["Identificamos vehículo, titular, comprador y trámite requerido.", "Solicitamos informes y revisamos restricciones o inconsistencias.", "Ordenamos formularios, firmas y documentación respaldatoria.", "Seguimos la presentación hasta su resultado y comunicamos observaciones."],
-    documents: ["DNI de titular y adquirente, según el trámite.", "Título, cédula, formulario y comprobantes disponibles.", "Informe de dominio, denuncia de venta o constancias registrales.", "Datos de motor, chasis, domicilio y situación impositiva."],
-    questions: [{ question: "¿Qué conviene revisar antes de comprar un vehículo?", answer: "La titularidad, el dominio, prendas, embargos, multas, inhibiciones y coincidencia de datos. Un informe actualizado no reemplaza la revisión integral de la operación." }, { question: "¿Qué hago si vendí el vehículo y no se transfirió?", answer: "Reuní contrato, comprobantes y datos del comprador. Se analiza la denuncia de venta y las medidas necesarias según la situación registral." }]
+    scope:
+      "El sistema registral automotor argentino está organizado por la DNRPA (Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor), que supervisa a los Registros Seccionales donde se inscriben la propiedad, los gravámenes y las modificaciones de cada vehículo conforme al Decreto-Ley 6582/58 (ratificado por Ley 14.467). La titularidad y las afectaciones constan en el Título del Automotor, mientras que las placas y la Cédula de Identificación acreditan su identificación y habilitación. Cada gestión se instrumenta mediante una Solicitud Tipo oficial —como la ST 01 para inscripción inicial, la ST 08 (o 08 Digital) para transferencias, la ST 02 para trámites varios y la ST 04 para trámites especiales—, distinta de los formularios auxiliares de carga de datos, y puede agilizarse mediante el Sistema de Trámites Electrónicos (SITE). La competencia territorial se define por la radicación, vinculada al domicilio legal del titular o a la guarda habitual del vehículo.",
+    approach:
+      "Antes de concretar cualquier operación, verificamos tanto la identidad física del automotor como su situación jurídica en el Legajo B. La verificación física controla la coincidencia de motor, chasis, marca y modelo para prevenir fraudes o adulteraciones (recurriendo a peritaje o revenido químico cuando existen dudas). En el plano registral, distinguimos entre el Informe de Estado de Dominio —de carácter informativo y sin bloqueo— y el Certificado de Estado de Dominio, que otorga reserva de prioridad y bloquea el legajo por quince días hábiles. Revisamos además medidas cautelares y restricciones como embargos, secuestros, inhibiciones generales de bienes sobre el titular y la exigencia de asentimiento conyugal en bienes gananciales, cubriendo también trámites específicos como prendas, denuncias de venta o compra, denuncias de robo/recupero, altas/cambios de carrocería o uso, gestiones de GNC, motos eléctricas y bajas por desguace o destrucción.",
+    process: [
+      "Determinamos la radicación competente (domicilio o guarda habitual), verificamos identidad y personería de las partes y solicitamos Informe o Certificado de Dominio para detectar embargos, prendas, secuestros o inhibiciones.",
+      "Coordinamos la verificación física (motor, chasis, marca y modelo) y el control de antecedentes del Legajo B para asegurar la autenticidad identificatoria del vehículo.",
+      "Instrumentamos el trámite con la Solicitud Tipo correspondiente (ST 01, ST 02, ST 04, ST 08 o 08 Digital / SITE), certificando firmas y reuniendo asentimiento conyugal o documentación especial si aplica.",
+      "Presentamos la gestión ante el Registro Seccional y realizamos el seguimiento completo: inscripción inicial, transferencia, denuncia de venta o compra, modificaciones técnicas (carrocería, uso, GNC) o baja registral.",
+    ],
+    documents: [
+      "DNI vigente de personas humanas; en personas jurídicas, documentación constitutiva y acreditación de representación o poderes suficientes.",
+      "Título del Automotor, Cédula de Identificación, placas identificatorias y constancia de radicación (domicilio legal o guarda habitual).",
+      "Solicitud Tipo aplicable al trámite (ST 01, ST 02, ST 04, ST 08 / 08 Digital) y constancia de verificación física o peritaje cuando corresponda.",
+      "Informe o Certificado de Estado de Dominio, asentimiento conyugal (en bienes gananciales) y documentación específica (aduanera/fábrica, prenda, GNC, denuncia policial o certificado de desguace).",
+    ],
+    questions: [
+      {
+        question: "¿Cuál es la diferencia entre un Informe y un Certificado de Estado de Dominio?",
+        answer:
+          "El Informe de Estado de Dominio es meramente informativo: permite conocer titularidad, prendas, embargos, inhibiciones o denuncias sin bloquear trámites, y puede pedirlo cualquier persona con interés legítimo. El Certificado de Estado de Dominio, en cambio, sólo puede solicitarlo el titular registral o un juez, bloquea el legajo durante 15 días hábiles y otorga reserva de prioridad registral para proteger la operación.",
+      },
+      {
+        question: "¿Qué diferencia hay entre una Solicitud Tipo, un formulario y el SITE?",
+        answer:
+          "La Solicitud Tipo es el instrumento registral oficial indispensable para pedir una inscripción o modificación (por ejemplo, ST 01 para inscripción inicial, ST 08 para transferencia, ST 02 para trámites varios y ST 04 para trámites especiales). El formulario cumple una función auxiliar de aporte de datos. El SITE (Sistema de Trámites Electrónicos) permite iniciar y agilizar gestiones en formato digital, como el 08 Digital.",
+      },
+      {
+        question: "¿Cómo se determina la radicación de un automotor?",
+        answer:
+          "La radicación define en qué Registro Seccional debe inscribirse el vehículo y se determina por el domicilio legal del titular o por la guarda habitual donde el automotor permanece normalmente. Si cambia el domicilio o la guarda habitual y se acredita documentalmente, puede tramitarse el cambio de radicación.",
+      },
+      {
+        question: "¿Qué se controla en la verificación física y qué restricciones pueden surgir?",
+        answer:
+          "La verificación física comprueba que número de motor, chasis, marca y modelo coincidan con los registros del Legajo B; ante irregularidades puede requerirse peritaje o revenido químico. Además, en el plano jurídico se verifica que no existan embargos sobre el bien, órdenes de secuestro, inhibiciones generales sobre la persona del titular o falta de asentimiento conyugal.",
+      },
+      {
+        question: "¿Qué otros trámites además de la transferencia cubre la gestoría?",
+        answer:
+          "Cubrimos inscripciones iniciales (nacionales, importadas y regímenes especiales como diplomáticos, discapacidad o armados fuera de fábrica), inscripción de prendas, denuncias de venta, de compra, de robo/hurto y recupero, alta o cambio de carrocería y uso, trámites de GNC (alta, baja y cambio de cilindro), motos eléctricas y bajas por desguace o destrucción (con o sin recuperación de piezas).",
+      },
+    ],
   }
 };
 
@@ -369,6 +422,151 @@ export const paymentMethods = [
   "Mercado Pago",
   "Rápipago",
   "Pago Fácil",
+];
+
+/** Equipo profesional del Estudio Jurídico Casoratti. */
+export type TeamSpecialty = { area: string; description: string };
+export type TeamMember = {
+  slug: string;
+  name: string;
+  role: string;
+  image: string;
+  imagePosition?: string;
+  specialties: TeamSpecialty[];
+};
+
+export const teamMembers: TeamMember[] = [
+  {
+    slug: "vivian-casoratti",
+    name: "Vivian Ethel Casoratti",
+    role: "Especialista en derecho Civil y Penal",
+    image: "/team/vivian-casoratti.jpg",
+    imagePosition: "center 20%",
+    specialties: [
+      {
+        area: "Derecho Previsional",
+        description:
+          "Asesoramiento integral y gestión de trámites de jubilaciones, pensiones, reajustes de haberes previsionales y acciones de amparo vinculadas a la cobertura y protección del derecho a la salud.",
+      },
+      {
+        area: "Gestoría Automotor",
+        description:
+          "Tramitación de informes registrales, verificación de documentación, transferencias y gestiones administrativas ante el Registro de la Propiedad del Automotor.",
+      },
+      {
+        area: "Derecho Penal Económico",
+        description:
+          "Asistencia jurídica y defensa técnica en investigaciones y causas relacionadas con delitos económicos, infracciones tributarias y cuestiones aduaneras, con análisis reservado de la documentación.",
+      },
+      {
+        area: "Derecho Penal",
+        description:
+          "Defensa técnica penal en todas las etapas del proceso, asistencia a detenidos las 24 horas, solicitud de medidas cautelares, excarcelaciones, interposición de recursos y asesoramiento preventivo.",
+      },
+      {
+        area: "Derecho de Familia",
+        description:
+          "Acompañamiento y asesoramiento en planificación sucesoria, procesos de divorcio, acciones de filiación, fijación y reclamos por cuota alimentaria y resguardo de los vínculos familiares.",
+      },
+      {
+        area: "Derecho Civil",
+        description:
+          "Asistencia jurídica en redacción y revisión de contratos, envío y respuesta de cartas documento, defensa del consumidor, reclamos por daños y perjuicios y siniestros derivados de accidentes de tránsito.",
+      },
+      {
+        area: "Derecho Laboral",
+        description:
+          "Asesoramiento en conflictos y relaciones laborales, accidentes de trabajo, reclamos y gestiones ante aseguradoras de riesgos del trabajo (ART), Superintendencia de Riesgos del Trabajo (SRT) y autoseguro.",
+      },
+    ],
+  },
+  {
+    slug: "venancio-penayo",
+    name: "Venancio Jose Penayo",
+    role: "Especialista en Familia y daños y perjuicio",
+    image: "/team/venancio-penayo.jpg",
+    imagePosition: "center 20%",
+    specialties: [
+      {
+        area: "Derecho de Familia",
+        description:
+          "Asesoramiento y representación letrada en procesos de divorcio (unilateral o de común acuerdo), fijación, actualización o cese de cuota alimentaria, y determinación o modificación del régimen de comunicación y contacto, priorizando soluciones claras y el resguardo de los vínculos familiares.",
+      },
+      {
+        area: "Derecho Civil",
+        description:
+          "Asesoramiento integral y patrocinio en reclamos por daños y perjuicios —evaluación de responsabilidad civil, cuantificación de daños materiales y morales, y siniestros— así como en la tramitación completa de procesos sucesorios, desde la declaratoria de herederos hasta la partición e inscripción de bienes.",
+      },
+      {
+        area: "Derecho Laboral",
+        description:
+          "Asesoramiento y representación en casos de despidos directos o indirectos, reclamos indemnizatorios y conflictos derivados del vínculo laboral, junto con la gestión y defensa en reclamos por accidentes de trabajo y enfermedades profesionales ante aseguradoras de riesgos del trabajo (ART).",
+      },
+      {
+        area: "Derecho Penal",
+        description:
+          "Asistencia jurídica, defensa técnica y acompañamiento procesal en causas de naturaleza penal, con análisis integral del expediente, diseño de estrategia defensiva, presentación de escritos y seguimiento en las distintas etapas del proceso.",
+      },
+    ],
+  },
+  {
+    slug: "victoriano-mino",
+    name: "Victoriano S. Miño",
+    role: "Abogado. Especialista en Derecho Administrativo",
+    image: "/team/victoriano-mino.jpg",
+    imagePosition: "55% 32%",
+    specialties: [
+      {
+        area: "Derecho Administrativo",
+        description:
+          "Asesoramiento jurídico especializado en cuestiones vinculadas al Derecho Administrativo, actuaciones ante organismos públicos, análisis de actos administrativos y defensa frente a la administración.",
+      },
+      {
+        area: "Derecho Penal",
+        description:
+          "Asesoramiento técnico y representación en asuntos de naturaleza penal, acompañando el análisis de la causa, la estrategia procesal y las instancias de defensa correspondientes.",
+      },
+      {
+        area: "Derecho Laboral",
+        description:
+          "Asesoramiento integral en cuestiones y conflictos relacionados con las relaciones laborales, evaluando derechos, obligaciones y vías de resolución para cada situación.",
+      },
+      {
+        area: "Derecho Sucesorio",
+        description:
+          "Asesoramiento y acompañamiento en procesos sucesorios, ordenando la documentación pertinente, los vínculos hereditarios y las etapas necesarias para el resguardo del patrimonio.",
+      },
+      {
+        area: "Derecho de los Negocios",
+        description:
+          "Asesoramiento jurídico en cuestiones vinculadas a los negocios, estructura contractual, relaciones comerciales y prevención de contingencias en la actividad empresarial.",
+      },
+    ],
+  },
+  {
+    slug: "abril-fernandez",
+    name: "Abril Fernandez",
+    role: "Procuradora",
+    image: "/team/abril-fernandez.jpg",
+    imagePosition: "75% 35%",
+    specialties: [
+      {
+        area: "Derecho Civil",
+        description:
+          "Intervención, procuración y asistencia en actuaciones y trámites vinculados al Derecho Civil, colaborando en el seguimiento diario de expedientes y diligencias judiciales.",
+      },
+      {
+        area: "ART",
+        description:
+          "Gestiones, seguimiento de trámites y asistencia en cuestiones relacionadas con riesgos del trabajo ante aseguradoras y organismos intervinientes.",
+      },
+      {
+        area: "Derecho Penal",
+        description:
+          "Asistencia, procuración y seguimiento de actuaciones en causas de naturaleza penal, colaborando en el control de expedientes, presentaciones, notificaciones y diligencias procesales.",
+      },
+    ],
+  },
 ];
 
 export const resources = [

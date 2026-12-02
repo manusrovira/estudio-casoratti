@@ -686,6 +686,9 @@ const PRACTICE_AREAS_FILE = path.join("src", "data", "siteContent.ts");
 /** Prefijo de las apariciones del detalle de un área. */
 const AREA_OCCURRENCE_PREFIX = "area-detail-";
 
+/** Prefijo de las apariciones de retratos del equipo. */
+const TEAM_OCCURRENCE_PREFIX = "team-";
+
 /** Una aparición declarada en el registro del sitio. */
 type DeclaredOccurrence = {
   id: string;
@@ -872,9 +875,11 @@ function stringConstant(text: string, name: string): string | null {
 export function findOccurrenceUseSites(options: MediaScanOptions): {
   byId: Map<string, OccurrenceUseSite[]>;
   areaTemplate: OccurrenceUseSite[];
+  teamTemplate: OccurrenceUseSite[];
 } {
   const byId = new Map<string, OccurrenceUseSite[]>();
   const areaTemplate: OccurrenceUseSite[] = [];
+  const teamTemplate: OccurrenceUseSite[] = [];
 
   for (const file of collectSourceFiles(options)) {
     const extension = path.extname(file).toLowerCase();
@@ -905,13 +910,15 @@ export function findOccurrenceUseSites(options: MediaScanOptions): {
       while (match) {
         if (match[1].startsWith(AREA_OCCURRENCE_PREFIX)) {
           areaTemplate.push({ file: relative, line: lineNumber });
+        } else if (match[1].startsWith(TEAM_OCCURRENCE_PREFIX)) {
+          teamTemplate.push({ file: relative, line: lineNumber });
         }
         match = template.exec(line);
       }
     }
   }
 
-  return { byId, areaTemplate };
+  return { byId, areaTemplate, teamTemplate };
 }
 
 /**
@@ -936,7 +943,7 @@ export function scanOccurrences(options: MediaScanOptions): MediaOccurrenceRecor
   const registryDir = relativePosix(options.repoRoot, path.dirname(registryPath));
   const registryImports = parseImportSpecifiers(registryText);
   const declared = parseDeclaredOccurrences(registryText);
-  const { byId, areaTemplate } = findOccurrenceUseSites(options);
+  const { byId, areaTemplate, teamTemplate } = findOccurrenceUseSites(options);
 
   const contentText = readSourceFile(contentPath);
   const contentDir = contentText
@@ -953,12 +960,16 @@ export function scanOccurrences(options: MediaScanOptions): MediaOccurrenceRecor
   const records: MediaOccurrenceRecord[] = [];
 
   for (const occurrence of declared) {
-    const useSite = byId.get(occurrence.id)?.[0];
+    const useSite =
+      byId.get(occurrence.id)?.[0] ??
+      (occurrence.id.startsWith(TEAM_OCCURRENCE_PREFIX) ? teamTemplate[0] : undefined);
     const imageLogicalPath = occurrence.imageRef
-      ? logicalPathOfSpecifier(
-          registryImports.get(occurrence.imageRef) ?? "",
-          registryDir,
-        )
+      ? occurrence.imageRef.startsWith("/")
+        ? occurrence.imageRef.slice(1)
+        : logicalPathOfSpecifier(
+            registryImports.get(occurrence.imageRef) ?? "",
+            registryDir,
+          )
       : null;
     records.push({
       occurrenceId: occurrence.id,
